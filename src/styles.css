@@ -163,6 +163,20 @@ hr {
     opacity: 0.8;
 }
 
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--primary-soft);
+    background: transparent;
+    color: var(--text-main);
+}
+
+textarea {
+    resize: none;
+    height: 100px;
+}
+
 /* Animations */
 
 @keyframes borderPulse {

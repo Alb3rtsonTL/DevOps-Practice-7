@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  web:
+    image: php:8.2-apache
+    volumes:
+      - ./src:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: landing_app
+    ports:
+      - "3306:3306"

@@ -9,7 +9,7 @@
     <meta name="description" content="Landing page estática y reutilizable para proyectos en desarrollo." />
     <meta name="author" content="Project Landing Template" />
     <meta name="robots" content="index, follow" />
-    
+
     <!-- Favicon -->
     <link rel="icon" href="/img/logo.png" type="image/png" />
     <!-- Open Graph -->
@@ -23,7 +23,7 @@
     <meta name="twitter:title" content="Project Landing · Coming Soon" />
     <meta name="twitter:description" content="Proyecto en desarrollo. Vuelve pronto." />
     <meta name="twitter:image" content="/img/preview.png" />
-    
+
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css" />
     <!-- Fonts -->
@@ -38,19 +38,27 @@
     <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
     <div class="layout">
         <main class="card hero-card">
-            <div class="card-inner"></div>
-            <div class="card-content hero-content">
+            <form class="card-content hero-content" method="POST" action="save.php">
                 <img class="hero-logo" src="/img/logo.png" alt="Project logo" />
-                <h1 class="hero-name">Project Name</h1>
-                <p class="hero-text">
-                    Estamos trabajando en este proyecto.<br />
-                    Vuelve pronto.
-                </p>
-                <hr />
-                <button class="btn loading">
-                    En desarrollo<span class="dots"></span>
-                </button>
-            </div>
+
+                <h1 class="hero-name">Deja tu Opinión</h1>
+
+                <input type="text" name="client_name" placeholder="Tu nombre" required>
+                <input type="text" name="client_position" placeholder="Tu cargo" required>
+                <input type="text" name="client_company" placeholder="Tu empresa" required>
+
+                <textarea name="testimonial_text" placeholder="Escribe tu experiencia..." required></textarea>
+
+                <select name="rating">
+                    <option value="5">⭐⭐⭐⭐⭐</option>
+                    <option value="4">⭐⭐⭐⭐</option>
+                    <option value="3">⭐⭐⭐</option>
+                    <option value="2">⭐⭐</option>
+                    <option value="1">⭐</option>
+                </select>
+
+                <button class="btn" type="submit">Enviar</button>
+            </form>
         </main>
         <footer class="page-footer">
             &copy; 2024–<span id="year"></span> Alb3rtsonTL
