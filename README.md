@@ -179,4 +179,4 @@ SELECT * FROM testimonials;
 
 ✔️ Conexión funcional entre app y BD
 
-[![Portafolio](https://img.shields.io/badge/Alb3rtsonTL-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Alb3rtsonTL)
+[![GitHub](https://img.shields.io/badge/Alb3rtsonTL-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Alb3rtsonTL)
