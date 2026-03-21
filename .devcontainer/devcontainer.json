@@ -1,9 +1,9 @@
 {
-  "name": "Docker Dev Environment",
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
+  "name": "Codespace con Docker",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
 
   "features": {
-    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+    "ghcr.io/devcontainers/features/docker-in-docker:2.16.1": {}
   },
 
   "postCreateCommand": "docker --version"
