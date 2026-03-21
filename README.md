@@ -1,45 +1,180 @@
-# Project Landing [![web](https://img.shields.io/badge/web-blue)](https://github.com/Alb3rtsonTL/project-landing)
+# Práctica 7 - Web App con Docker y MySQL 🐳
 
-![Info](https://img.shields.io/badge/type-Template-white)
-![Uptime](https://img.shields.io/badge/uptime-100%25-brightgreen) 
-[![MIT License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Versión](https://img.shields.io/badge/Versi%C3%B3n-1.0-brightgreen)](https://github.com/Alb3rtsonTL/project-landing)
+![Docker](https://img.shields.io/badge/Docker-ready-blue)
+![MySQL](https://img.shields.io/badge/MySQL-connected-orange)
+![PHP](https://img.shields.io/badge/PHP-Backend-purple)
+![Status](https://img.shields.io/badge/Estado-Funcionando-brightgreen)
 
-<img src="/img/preview.png" alt="Preview del proyecto"><br>
+---
 
-## Descripción 📑
+## 📑 Descripción
 
-Project Landing es una **landing page estática y reutilizable** diseñada para servir como plantilla de proyectos en desarrollo. Puede usarse para presentaciones de proyectos, previews o como "coming soon" mientras tu proyecto real (portafolio, web dinámica, etc.) se encuentra en desarrollo.  
+Esta práctica consiste en crear una **aplicación web tipo "Hola Mundo"** que se conecte a una base de datos **MySQL**, utilizando **Dockerfile y Docker Compose**.
 
-El proyecto está desarrollado con **HTML5, CSS3 y JavaScript**, con un diseño responsivo y soporte para **modo oscuro y claro**.
+La aplicación permite:
 
-## Tecnologías Utilizadas 🛠
+- Mostrar una interfaz web
+- Enviar datos mediante un formulario
+- Guardar información en MySQL
+- Mostrar un mensaje dinámico según el resultado (éxito o error)
 
-[![HTML](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://es.wikipedia.org/wiki/HTML5)
-[![CSS](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://es.wikipedia.org/wiki/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-323330?style=for-the-badge&logo=javascript&logoColor=F7DF1E)](https://es.wikipedia.org/wiki/JavaScript)
+---
 
-### Frontend:
-- Estructuración de contenido con HTML5.
-- Estilos y diseño responsivo con CSS3.
-- Interactividad y toggle de tema con JavaScript.
+## 🧱 Estructura del Proyecto
 
-## Características 🎯
 
-1. Diseño responsivo y moderno adaptable a móviles y escritorio.
-2. Toggle de tema (oscuro / claro) con persistencia en localStorage.
-3. Estructura limpia y neutral, lista para forkear.
-4. Ideal para previews, landing pages de proyectos y "coming soon".
-5. Código genérico y reutilizable para cualquier proyecto.
+project/
+│
+├── src/ # Código fuente de la app
+│ ├── index.php
+│ ├── save.php
+│ ├── db.php
+│ ├── styles.css
+│ └── scripts.js
+│
+├── mysql/
+│ └── init.sql # Script de creación de BD
+│
+├── Dockerfile # Imagen del servidor web (PHP + Apache)
+├── docker-compose.yml # Servicios (web + mysql)
+└── README.md
 
-## Uso 🧩 
 
-1. **Clonar el repositorio:**
-```bash
-git clone https://github.com/Alb3rtsonTL//alb3rtsontl-landing.git
-cd project-landing
+---
+
+## ⚙️ Tecnologías Utilizadas
+
+- PHP (Backend)
+- MySQL (Base de datos)
+- HTML, CSS, JavaScript (Frontend)
+- Docker
+- Docker Compose
+
+---
+
+## 🐳 Configuración con Docker
+
+### 🔹 Dockerfile
+
+Se utiliza una imagen base de PHP con Apache y se instala la extensión mysqli:
+
+```dockerfile
+FROM php:8.2-apache
+
+RUN docker-php-ext-install mysqli
+RUN docker-php-ext-enable mysqli
 ```
 
-- **Autor:** [Alb3rtsonTL](https://github.com/Alb3rtsonTL) - Albertson Terrero López
-- **Licencia:** MIT License
-- **Versión:** 1.2
+### 🔹 docker-compose.yml
+
+Define dos servicios:
+
+```yml
+services:
+  web:
+    build: ./src
+    volumes:
+      - ./src:/var/www/html
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+
+  db:
+    image: mysql:5.7
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: landing_app
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+```
+
+### 🗄 Base de Datos
+
+Se crea automáticamente con:
+
+```sql
+CREATE DATABASE landing_app;
+
+USE landing_app;
+
+CREATE TABLE testimonials (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    client_name VARCHAR(100),
+    client_position VARCHAR(100),
+    client_company VARCHAR(100),
+    testimonial_text TEXT,
+    rating INT
+);
+```
+
+🔄 Flujo de la Aplicación
+
+El usuario accede a: ```http://localhost:8080```
+
+Completa el formulario
+
+Se envía a save.php
+
+PHP inserta los datos en MySQL usando:
+
+```php
+$stmt = $conn->prepare(...)
+
+# Se redirige con estado:
+
+?status=success
+
+?status=error
+```
+
+Se muestra un mensaje dinámico en pantalla
+
+💬 Sistema de Alertas
+
+El sistema usa un badge dinámico:
+``` php
+$status = $_GET['status'] ?? null;
+```
+Mensajes:
+
+💬 Por defecto → Tu opinión importa
+
+✅ success → Opinión enviada correctamente
+
+❌ error → Error al enviar
+
+▶️ Ejecución del Proyecto
+```bash
+# 1. Clonar repositorio
+git clone https://github.com/TU-USUARIO/TU-REPO.git
+cd TU-REPO
+
+# 2. Ejecutar Docker
+docker-compose up --build
+
+# 3. Abrir en navegador
+http://localhost:8080
+
+# Para verificar los datos en la BD:
+
+docker exec -it <contenedor_db> mysql -u root -p
+USE landing_app;
+SELECT * FROM testimonials;
+```
+
+### 🎯 Requisitos de la práctica (Cumplidos)
+
+✔️ a) Carpeta src con código fuente
+
+✔️ b) Archivo docker-compose.yml
+
+✔️ c) Servicio web (PHP + Apache)
+
+✔️ d) Servicio MySQL
+
+✔️ Conexión funcional entre app y BD
+
+[![Portafolio](https://img.shields.io/badge/Alb3rtsonTL-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Alb3rtsonTL)
