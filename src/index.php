@@ -1,3 +1,14 @@
+<?php
+$status = $_GET['status'] ?? null;
+
+$message = "Tu opinión importa 💬";
+
+if ($status === "success") {
+    $message = "Opinión enviada correctamente ✅";
+} elseif ($status === "error") {
+    $message = "Error al enviar ❌";
+}
+?>
 <!DOCTYPE html>
 <html lang="es" data-theme="dark">
 
@@ -11,18 +22,18 @@
     <meta name="robots" content="index, follow" />
 
     <!-- Favicon -->
-    <link rel="icon" href="/img/logo.png" type="image/png" />
+    <link rel="icon" href="/assets/img/logo.png" type="image/png" />
     <!-- Open Graph -->
     <meta property="og:title" content="Project Landing · Coming Soon" />
     <meta property="og:description" content="Proyecto en desarrollo. Vuelve pronto." />
-    <meta property="og:image" content="/img/preview.png" />
+    <meta property="og:image" content="/assets/img/preview.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Project Landing · Coming Soon" />
     <meta name="twitter:description" content="Proyecto en desarrollo. Vuelve pronto." />
-    <meta name="twitter:image" content="/img/preview.png" />
+    <meta name="twitter:image" content="/assets/img/preview.png" />
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css" />
@@ -36,36 +47,55 @@
 <body>
     <!-- Theme toggle -->
     <button class="theme-toggle" aria-label="Cambiar tema">🌙</button>
-    <div class="layout">
-        <main class="card hero-card">
-            <form class="card-content hero-content" method="POST" action="save.php">
-                <img class="hero-logo" src="/img/logo.png" alt="Project logo" />
 
-                <h1 class="hero-name">Deja tu Opinión</h1>
+    <main class="card">
+        <div class="card-inner"></div>
+
+        <div class="card-content">
+
+            <!-- BADGE ALERT -->
+            <?php if ($status): ?>
+                <span class="badge alert <?= htmlspecialchars($status) ?>">
+                    <span class="status-dot"></span>
+                    <?= htmlspecialchars($message) ?>
+                </span>
+            <?php else: ?>
+                <span class="badge">
+                    <span class="status-dot"></span>
+                    Tu opinión importa 💬
+                </span>
+            <?php endif; ?>
+            
+            <h1 class="hero-name">Deja tu Opinión</h1>
+
+            <!-- FORM -->
+            <form method="POST" action="save.php">
 
                 <input type="text" name="client_name" placeholder="Tu nombre" required>
                 <input type="text" name="client_position" placeholder="Tu cargo" required>
                 <input type="text" name="client_company" placeholder="Tu empresa" required>
 
-                <textarea name="testimonial_text" placeholder="Escribe tu experiencia..." required></textarea>
+                <textarea name="testimonial_text" placeholder="Tu experiencia..." required></textarea>
 
                 <select name="rating">
-                    <option value="5">⭐⭐⭐⭐⭐</option>
-                    <option value="4">⭐⭐⭐⭐</option>
-                    <option value="3">⭐⭐⭐</option>
-                    <option value="2">⭐⭐</option>
-                    <option value="1">⭐</option>
+                    <option value="5">(Excelente) ⭐⭐⭐⭐⭐</option>
+                    <option value="4">(Muy bueno) ⭐⭐⭐⭐</option>
+                    <option value="3">(Bueno) ⭐⭐⭐</option>
+                    <option value="2">(Regular)⭐⭐</option>
+                    <option value="1">(Se puede mejorar) ⭐</option>
                 </select>
 
-                <button class="btn" type="submit">Enviar</button>
-            </form>
-        </main>
-        <footer class="page-footer">
-            &copy; 2024–<span id="year"></span> Alb3rtsonTL
-        </footer>
-    </div>
+                <button class="primary">Enviar</button>
 
-    <script src="/scripts.js"></script>
+            </form>
+
+        </div>
+    </main>
+    <footer class="page-footer">
+        &copy; <span id="year"></span> Alb3rtsonTL
+    </footer>
+
+    <script src="scripts.js"></script>
 </body>
 
 </html>

@@ -15,8 +15,8 @@ $stmt = $conn->prepare($sql);
 $stmt->bind_param("ssssi", $name, $position, $company, $text, $rating);
 
 if ($stmt->execute()) {
-    header("Location: index.php");
+    header("Location: index.php?status=success");
 } else {
-    echo "Error";
+    header("Location: index.php?status=error");
 }
 ?>
