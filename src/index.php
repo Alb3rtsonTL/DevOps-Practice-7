@@ -1,7 +1,7 @@
 <?php
 $status = $_GET['status'] ?? null;
 
-$message = "Tu opinión importa 💬";
+$metaDescription = "Comparte tu opinión y experiencia. Aplicación web con formulario dinámico conectada a base de datos.";
 
 if ($status === "success") {
     $message = "Opinión enviada correctamente ✅";
@@ -16,27 +16,32 @@ if ($status === "success") {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="language" content="es" />
-    <title>Project Landing · Coming Soon</title>
-    <meta name="description" content="Landing page estática y reutilizable para proyectos en desarrollo." />
-    <meta name="author" content="Project Landing Template" />
+
+    <title>DevOps-Pr · Web App con Docker</title>
+
+    <meta name="description" content="<?= htmlspecialchars($metaDescription) ?>" />
+    <meta name="author" content="Albertson Terrero López" />
     <meta name="robots" content="index, follow" />
 
     <!-- Favicon -->
     <link rel="icon" href="/assets/img/logo.png" type="image/png" />
+
     <!-- Open Graph -->
-    <meta property="og:title" content="Project Landing · Coming Soon" />
-    <meta property="og:description" content="Proyecto en desarrollo. Vuelve pronto." />
+    <meta property="og:title" content="DevOps-Pr · Web App Dockerizada" />
+    <meta property="og:description" content="<?= htmlspecialchars($metaDescription) ?>" />
     <meta property="og:image" content="/assets/img/preview.png" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
+
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Project Landing · Coming Soon" />
-    <meta name="twitter:description" content="Proyecto en desarrollo. Vuelve pronto." />
+    <meta name="twitter:title" content="DevOps-Pr · Web App Dockerizada" />
+    <meta name="twitter:description" content="<?= htmlspecialchars($metaDescription) ?>" />
     <meta name="twitter:image" content="/assets/img/preview.png" />
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css" />
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
