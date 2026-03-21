@@ -77,7 +77,7 @@ if ($status === "success") {
             <?php else: ?>
                 <span class="badge">
                     <span class="status-dot"></span>
-                    Tu opinión importa 💬
+                    Tu testimonio nos importa 💬
                 </span>
             <?php endif; ?>
             

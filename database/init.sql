@@ -1,6 +1,6 @@
-CREATE DATABASE IF NOT EXISTS landing_app;
+CREATE DATABASE IF NOT EXISTS testimonial_db;
 
-USE landing_app;
+USE testimonial_db;
 
 CREATE TABLE IF NOT EXISTS testimonials (
     id INT AUTO_INCREMENT PRIMARY KEY,

@@ -13,12 +13,12 @@ services:
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: root
-      MYSQL_DATABASE: landing_app
+      MYSQL_DATABASE: testimonial_db
     ports:
       - "3306:3306"
     volumes:
-      - db_data:/var/lib/mysql   # 🔥 IMPORTANTE
-      - ./mysql/init.sql:/docker-entrypoint-initdb.d/init.sql
+      - db_data:/var/lib/database
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
 
 volumes:
   db_data:

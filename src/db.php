@@ -2,7 +2,7 @@
 $host = "db"; // nombre del servicio en docker
 $user = "root";
 $password = "root";
-$database = "landing_app";
+$database = "testimonial_db";
 
 $conn = new mysqli($host, $user, $password, $database);
 
