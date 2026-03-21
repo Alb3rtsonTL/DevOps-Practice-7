@@ -24,7 +24,7 @@ La aplicación permite:
 
 ## 🧱 Estructura del Proyecto
 
-
+```
 project/
 │
 ├── src/ # Código fuente de la app
@@ -40,7 +40,7 @@ project/
 ├── Dockerfile # Imagen del servidor web (PHP + Apache)
 ├── docker-compose.yml # Servicios (web + mysql)
 └── README.md
-
+```
 
 ---
 
