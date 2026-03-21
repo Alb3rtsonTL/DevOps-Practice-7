@@ -1,8 +1,17 @@
 <?php
+$allowedStatus = ['success', 'error'];
+
 $status = $_GET['status'] ?? null;
 
-$metaDescription = "Comparte tu opinión y experiencia. Aplicación web con formulario dinámico conectada a base de datos.";
+// Validar status
+if (!in_array($status, $allowedStatus)) {
+    $status = null;
+}
 
+// Mensaje por defecto
+$message = "Tu opinión importa 💬";
+
+// Cambiar mensaje según estado válido
 if ($status === "success") {
     $message = "Opinión enviada correctamente ✅";
 } elseif ($status === "error") {
@@ -17,9 +26,10 @@ if ($status === "success") {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="language" content="es" />
 
-    <title>DevOps-Pr · Web App con Docker</title>
+    <title>DevOps-Practice 07 · Web App con Docker</title>
 
     <meta name="description" content="<?= htmlspecialchars($metaDescription) ?>" />
+    <meta name="keywords" content="formulario, opiniones, php, mysql, docker, web app">
     <meta name="author" content="Albertson Terrero López" />
     <meta name="robots" content="index, follow" />
 
@@ -27,7 +37,7 @@ if ($status === "success") {
     <link rel="icon" href="/assets/img/logo.png" type="image/png" />
 
     <!-- Open Graph -->
-    <meta property="og:title" content="DevOps-Pr · Web App Dockerizada" />
+    <meta property="og:title" content="DevOps-Practica 07 · Web App Dockerizada" />
     <meta property="og:description" content="<?= htmlspecialchars($metaDescription) ?>" />
     <meta property="og:image" content="/assets/img/preview.png" />
     <meta property="og:type" content="website" />
@@ -35,7 +45,7 @@ if ($status === "success") {
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="DevOps-Pr · Web App Dockerizada" />
+    <meta name="twitter:title" content="DevOps-Practica 07 · Web App Dockerizada" />
     <meta name="twitter:description" content="<?= htmlspecialchars($metaDescription) ?>" />
     <meta name="twitter:image" content="/assets/img/preview.png" />
 
@@ -60,9 +70,9 @@ if ($status === "success") {
 
             <!-- BADGE ALERT -->
             <?php if ($status): ?>
-                <span class="badge alert <?= htmlspecialchars($status) ?>">
+                <span class="badge alert <?= htmlspecialchars($status ?? '') ?>">
                     <span class="status-dot"></span>
-                    <?= htmlspecialchars($message) ?>
+                    <?= htmlspecialchars($message ?? '') ?>
                 </span>
             <?php else: ?>
                 <span class="badge">
