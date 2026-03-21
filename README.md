@@ -5,6 +5,8 @@
 ![PHP](https://img.shields.io/badge/PHP-Backend-purple)
 ![Status](https://img.shields.io/badge/Estado-Funcionando-brightgreen)
 
+<img src="/src/assets/img/preview.png" alt="Preview del proyecto"><br>
+
 ---
 
 ## 📑 Descripción
